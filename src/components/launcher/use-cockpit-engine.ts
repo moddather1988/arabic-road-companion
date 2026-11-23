@@ -1,9 +1,8 @@
 import { useEffect, useRef } from "react";
 import { stepDemo, useDrive, type DemoState } from "@/lib/cockpit/drive";
 import { useSettings } from "@/lib/cockpit/settings-store";
-import { useMusic } from "@/lib/cockpit/music-store";
 
-/** Runs the speed source (demo simulation or real GPS), the trip integrator and the music clock. */
+/** Runs the speed source (demo simulation or real GPS), and the trip integrator. */
 export function useCockpitEngine() {
   const source = useSettings((s) => s.speedSource);
   const demo = useRef<DemoState>({ speed: 0, target: 70, holdLeft: 4, heading: 30 });
@@ -51,7 +50,7 @@ export function useCockpitEngine() {
     return () => navigator.geolocation.clearWatch(watch);
   }, [source]);
 
-  // Trip integrator + music clock (1 Hz)
+  // Trip integrator (1 Hz)
   useEffect(() => {
     let last = performance.now();
     const id = setInterval(() => {
@@ -62,7 +61,6 @@ export function useCockpitEngine() {
       if (d.speed > 1) {
         d.patch({ distanceKm: d.distanceKm + (d.speed * dt) / 3600, drivingSec: d.drivingSec + dt });
       }
-      useMusic.getState().tick(dt);
     }, 1000);
     return () => clearInterval(id);
   }, []);

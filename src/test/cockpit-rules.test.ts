@@ -56,3 +56,28 @@ describe("settings", () => {
     expect(moveItem(["radio", "music"], "radio", -1)).toEqual(["radio", "music"]);
   });
 });
+
+import { clampVolume, formatClock, prevAction, titleFromFilename, wrapIndex } from "@/lib/cockpit/media-rules";
+
+describe("music playback rules", () => {
+  it("'previous' restarts the song after 3 seconds, otherwise goes back one", () => {
+    expect(prevAction(10, 2, 5)).toEqual({ kind: "restart" });
+    expect(prevAction(2, 2, 5)).toEqual({ kind: "go", index: 1 });
+  });
+  it("wraps around the playlist and the station list", () => {
+    expect(prevAction(0, 0, 5)).toEqual({ kind: "go", index: 4 });
+    expect(wrapIndex(9, 9)).toBe(0);
+  });
+  it("names songs from their file name", () => {
+    expect(titleFromFilename("02 - عمرو دياب.mp3")).toBe("عمرو دياب");
+    expect(titleFromFilename("my_road_song.m4a")).toBe("my road song");
+  });
+  it("keeps volume between 0 and 100", () => {
+    expect(clampVolume(140)).toBe(100);
+    expect(clampVolume(-5)).toBe(0);
+  });
+  it("shows long tracks and live listening time with hours", () => {
+    expect(formatClock(3725)).toBe("1:02:05");
+    expect(formatClock(65)).toBe("1:05");
+  });
+});
