@@ -10,6 +10,7 @@ import { resolveTheme, useSettings } from "@/lib/cockpit/settings-store";
 import { useLocation } from "@/lib/cockpit/location-store";
 import { useNow } from "@/hooks/use-now";
 import { cn } from "@/lib/utils";
+import { setupServiceWorker } from "@/lib/pwa/register-sw";
 
 export function LauncherShell({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(useSettings.persist.hasHydrated());
@@ -20,6 +21,7 @@ export function LauncherShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     useLocation.getState().request();
+    void setupServiceWorker();
   }, []);
 
   if (!ready) return <BootSplash />;
