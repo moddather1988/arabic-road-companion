@@ -1,4 +1,7 @@
-import { MapPin, RotateCcw } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { History, MapPin, RotateCcw, Save } from "lucide-react";
+import { toast } from "sonner";
+import { buildTripRecord, useTripHistory } from "@/lib/cockpit/trip-history";
 import { averageSpeed, fuelEstimate, useDrive } from "@/lib/cockpit/drive";
 import { formatTime12, localeFor, useT } from "@/lib/cockpit/i18n";
 import { useSettings } from "@/lib/cockpit/settings-store";
@@ -36,6 +39,14 @@ export function TripPanel() {
   const source = useSettings((s) => s.speedSource);
   const rate = useSettings((s) => s.fuelRate);
   const price = useSettings((s) => s.fuelPrice);
+  const saveTrip = useTripHistory((s) => s.save);
+  const endTrip = () => {
+    const rec = buildTripRecord({ distanceKm: distance, drivingSec: sec, fuelRate: rate, fuelPrice: price, source }, Date.now());
+    if (!rec) return toast(t("tripTooShort"));
+    saveTrip(rec);
+    reset();
+    toast.success(t("tripSaved"));
+  };
   const fuel = fuelEstimate(distance, rate, price);
   const mins = Math.floor(sec / 60);
   const duration = mins >= 60 ? `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, "0")}` : String(mins);
@@ -58,9 +69,17 @@ export function TripPanel() {
             <MapPin className="size-5 text-primary" />
             <h2 className="text-lg font-extrabold">{t("tripSummary")}</h2>
           </div>
+          <div className="flex items-center gap-1">
+          <button onClick={endTrip} className="press rounded-lg p-1.5 text-muted-foreground hover:text-primary" aria-label={t("endTrip")} title={t("endTrip")}>
+            <Save className="size-4" />
+          </button>
+          <Link to="/trips" className="press rounded-lg p-1.5 text-muted-foreground hover:text-primary" aria-label={t("tripHistory")} title={t("tripHistory")}>
+            <History className="size-4" />
+          </Link>
           <button onClick={reset} className="press rounded-lg p-1.5 text-muted-foreground hover:text-primary" aria-label={t("resetTrip")} title={t("resetTrip")}>
             <RotateCcw className="size-4" />
           </button>
+          </div>
         </div>
         <span className="mb-1 self-start rounded-full border border-alert/40 px-2 py-0.5 text-[10px] font-bold text-alert">
           {source === "demo" ? t("demoData") : t("gpsData")}

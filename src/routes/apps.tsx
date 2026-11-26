@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Camera, CircleGauge, CloudSun, Gauge, Globe, LayoutGrid, MapPin, MoonStar, Music2, Phone, Radio, Settings } from "lucide-react";
+import { History, Camera, CircleGauge, CloudSun, Gauge, Globe, LayoutGrid, MapPin, MoonStar, Music2, Phone, Radio, Settings } from "lucide-react";
 import { toast } from "sonner";
 import { ScreenShell } from "@/components/launcher/ScreenShell";
 import { useT, type TKey } from "@/lib/cockpit/i18n";
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/apps")({
   component: AppsScreen,
 });
 
-type Tile = { icon: typeof Radio; label: TKey; to?: "/" | "/settings" | "/radio" | "/music" | "/phone" | "/maps" };
+type Tile = { icon: typeof Radio; label: TKey; to?: "/" | "/settings" | "/radio" | "/music" | "/phone" | "/maps" | "/trips" };
 const TILES: Tile[] = [
   { icon: Gauge, label: "home", to: "/" },
   { icon: MapPin, label: "maps", to: "/maps" },
@@ -24,6 +24,7 @@ const TILES: Tile[] = [
   { icon: Radio, label: "radio", to: "/radio" },
   { icon: Phone, label: "phone", to: "/phone" },
   { icon: Settings, label: "settings", to: "/settings" },
+  { icon: History, label: "tripHistory", to: "/trips" },
   { icon: MoonStar, label: "prayerTimes", to: "/" },
   { icon: CloudSun, label: "weather" },
   { icon: Camera, label: "cameras" },

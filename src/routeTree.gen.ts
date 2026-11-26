@@ -16,6 +16,7 @@ import { Route as MusicRouteImport } from './routes/music'
 import { Route as PhoneRouteImport } from './routes/phone'
 import { Route as RadioRouteImport } from './routes/radio'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TripsRouteImport } from './routes/trips'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TripsRoute = TripsRouteImport.update({
+  id: '/trips',
+  path: '/trips',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/phone': typeof PhoneRoute
   '/radio': typeof RadioRoute
   '/settings': typeof SettingsRoute
+  '/trips': typeof TripsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/phone': typeof PhoneRoute
   '/radio': typeof RadioRoute
   '/settings': typeof SettingsRoute
+  '/trips': typeof TripsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,13 +88,29 @@ export interface FileRoutesById {
   '/phone': typeof PhoneRoute
   '/radio': typeof RadioRoute
   '/settings': typeof SettingsRoute
+  '/trips': typeof TripsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/apps' | '/maps' | '/music' | '/phone' | '/radio' | '/settings'
+    | '/'
+    | '/apps'
+    | '/maps'
+    | '/music'
+    | '/phone'
+    | '/radio'
+    | '/settings'
+    | '/trips'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/apps' | '/maps' | '/music' | '/phone' | '/radio' | '/settings'
+  to:
+    | '/'
+    | '/apps'
+    | '/maps'
+    | '/music'
+    | '/phone'
+    | '/radio'
+    | '/settings'
+    | '/trips'
   id:
     | '__root__'
     | '/'
@@ -96,6 +120,7 @@ export interface FileRouteTypes {
     | '/phone'
     | '/radio'
     | '/settings'
+    | '/trips'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -106,6 +131,7 @@ export interface RootRouteChildren {
   PhoneRoute: typeof PhoneRoute
   RadioRoute: typeof RadioRoute
   SettingsRoute: typeof SettingsRoute
+  TripsRoute: typeof TripsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -159,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/trips': {
+      id: '/trips'
+      path: '/trips'
+      fullPath: '/trips'
+      preLoaderRoute: typeof TripsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -170,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   PhoneRoute: PhoneRoute,
   RadioRoute: RadioRoute,
   SettingsRoute: SettingsRoute,
+  TripsRoute: TripsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
