@@ -42,7 +42,10 @@ export function TripPanel() {
   const saveTrip = useTripHistory((s) => s.save);
   const endTrip = () => {
     const rec = buildTripRecord({ distanceKm: distance, drivingSec: sec, fuelRate: rate, fuelPrice: price, source }, Date.now());
-    if (!rec) return toast(t("tripTooShort"));
+    if (!rec) {
+      toast(t("tripTooShort"));
+      return;
+    }
     saveTrip(rec);
     reset();
     toast.success(t("tripSaved"));
