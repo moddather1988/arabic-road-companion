@@ -35,3 +35,4 @@ use the editor.
 - The road scene is a single canvas (`RoadScene`) reading speed from the drive store per frame, so React never re-renders at 60fps.
 - All UI strings go through `useT()` in `src/lib/cockpit/i18n.ts` (Arabic default, English secondary).
 - Installable app: hand-written `public/manifest.webmanifest` + `vite-plugin-pwa` (generateSW, output into `dist/client`, NetworkFirst for pages, no navigateFallback); the service worker registers only via `src/lib/pwa/register-sw.ts`, guarded by `sw-guard.ts` (never dev/preview/iframe, `?sw=off` kill switch) so previews never serve stale code.
+- Audio: one shared HTMLAudioElement inside `music-store.ts` drives both device songs (session object URLs) and live radio (`radio-stations.ts`), with Media Session handlers so steering-wheel/system media keys work.
