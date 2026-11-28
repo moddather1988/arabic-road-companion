@@ -17,6 +17,8 @@ export const Route = createFileRoute("/settings")({
       { name: "description", content: "تخصيص الثيم والخلفية والإضاءة والودجات والاختصارات." },
       { property: "og:title", content: "الإعدادات — جاردينيا سمارت كار" },
       { property: "og:description", content: "إعدادات تخصيص واجهة السيارة." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SettingsScreen,

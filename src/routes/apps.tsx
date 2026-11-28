@@ -11,6 +11,8 @@ export const Route = createFileRoute("/apps")({
       { name: "description", content: "جميع تطبيقات واجهة السيارة." },
       { property: "og:title", content: "التطبيقات — جاردينيا سمارت كار" },
       { property: "og:description", content: "اختصارات التطبيقات في شاشة السيارة." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AppsScreen,

@@ -14,6 +14,8 @@ export const Route = createFileRoute("/radio")({
       { name: "description", content: "محطات راديو مصرية مباشرة عبر الإنترنت في واجهة السيارة." },
       { property: "og:title", content: "الراديو — جاردينيا سمارت كار" },
       { property: "og:description", content: "استمع إلى محطات الراديو المصرية بثاً مباشراً." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: RadioScreen,

@@ -89,8 +89,10 @@ function setupMediaSession() {
       /* action unsupported on this device */
     }
   };
-  on("play", () => useMusic.getState().toggle());
-  on("pause", () => useMusic.getState().toggle());
+  on("play", () => {
+    if (!audio || audio.paused) useMusic.getState().toggle();
+  });
+  on("pause", () => audio?.pause());
   on("stop", () => audio?.pause());
   on("nexttrack", () => useMusic.getState().next());
   on("previoustrack", () => useMusic.getState().prev());

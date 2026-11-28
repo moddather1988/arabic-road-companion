@@ -14,6 +14,8 @@ export const Route = createFileRoute("/music")({
       { name: "description", content: "تشغيل الأغاني من الجهاز في واجهة السيارة." },
       { property: "og:title", content: "الموسيقى — جاردينيا سمارت كار" },
       { property: "og:description", content: "قائمة التشغيل والتحكم في الصوت." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: MusicScreen,

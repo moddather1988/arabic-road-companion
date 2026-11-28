@@ -11,6 +11,8 @@ export const Route = createFileRoute("/maps")({
       { name: "description", content: "خريطة حول موقعك الحالي." },
       { property: "og:title", content: "الخرائط — جاردينيا سمارت كار" },
       { property: "og:description", content: "عرض الخريطة وفتح الملاحة." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: MapsScreen,

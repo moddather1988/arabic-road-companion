@@ -12,6 +12,8 @@ export const Route = createFileRoute("/phone")({
       { name: "description", content: "لوحة الاتصال في واجهة السيارة." },
       { property: "og:title", content: "الهاتف — جاردينيا سمارت كار" },
       { property: "og:description", content: "اتصال عبر هاتف مقترن بالبلوتوث." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: PhoneScreen,
