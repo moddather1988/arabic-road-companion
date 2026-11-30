@@ -131,6 +131,9 @@ function SettingsScreen() {
                     { v: "oasis", label: t("sceneOasis") },
                     { v: "desert", label: t("sceneDesert") },
                     { v: "minimal", label: t("sceneMinimal") },
+                    { v: "city", label: t("sceneCity") },
+                    { v: "coast", label: t("sceneCoast") },
+                    { v: "mountains", label: t("sceneMountains") },
                   ]}
                 />
               </Field>

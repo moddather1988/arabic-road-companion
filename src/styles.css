@@ -17,6 +17,7 @@
 
 @theme inline {
   --font-sans: "Tajawal", system-ui, sans-serif;
+  --font-brand: "Michroma", "Rajdhani", sans-serif;
   --font-display: "Rajdhani", "Tajawal", system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -286,4 +287,12 @@
 
 @utility dimmer {
   background: oklch(0 0 0);
+}
+
+/* Brushed-silver lettering matching the owner's KIA logo (#d5d5d5 → #fff) */
+@utility kia-silver {
+  background: linear-gradient(180deg, #ffffff 0%, #ededed 38%, #d5d5d5 55%, #f4f4f4 78%, #dcdcdc 100%);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 oklch(0 0 0 / 0.45));
 }

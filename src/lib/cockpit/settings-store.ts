@@ -4,7 +4,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 export type DockId = "radio" | "music" | "apps" | "phone" | "maps";
 export type ThemeMode = "night" | "day" | "auto";
 export type Lang = "ar" | "en";
-export type SceneId = "oasis" | "desert" | "minimal";
+export type SceneId = "oasis" | "desert" | "minimal" | "city" | "coast" | "mountains";
 export type TextSize = "sm" | "md" | "lg";
 export type SpeedSource = "demo" | "gps";
 export type WidgetId = "trip" | "prayer" | "music" | "weather";
