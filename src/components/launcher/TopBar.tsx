@@ -83,7 +83,7 @@ export function TopBar() {
     <header className="relative flex h-[50px] shrink-0 items-center justify-between">
       <div className="flex items-center gap-2">
         <Link to="/" className="press text-primary glow-text" aria-label={t("home")}>
-          <BrandMark className="h-[42px] w-auto" />
+          <BrandMark className="h-[42px]" />
         </Link>
         {!isHome && (
           <Link to="/" className="icon-btn press animate-screen-in" aria-label={t("home")}>
