@@ -39,8 +39,8 @@ const defaults = {
   widgets: { trip: true, prayer: true, music: true, weather: true },
   dockOrder: DEFAULT_DOCK,
   speedSource: "demo" as SpeedSource,
-  fuelRate: 7.5,
-  fuelPrice: 17.75,
+  fuelRate: 8.5,
+  fuelPrice: 22.25,
 };
 
 export function moveItem<T>(list: T[], item: T, delta: -1 | 1): T[] {
@@ -67,6 +67,16 @@ export const useSettings = create<SettingsState>()(
       name: "gardenia-settings",
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
+      version: 1,
+      // v1: the owner's real fuel figures replace the old placeholder defaults.
+      migrate: (old, from) => {
+        const o = (old ?? {}) as Partial<SettingsState>;
+        if (from < 1) {
+          if (o.fuelRate === 7.5) o.fuelRate = defaults.fuelRate;
+          if (o.fuelPrice === 17.75) o.fuelPrice = defaults.fuelPrice;
+        }
+        return o as SettingsState;
+      },
     },
   ),
 );

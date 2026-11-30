@@ -214,7 +214,7 @@ function SettingsScreen() {
                 <span className="w-24 text-center font-display text-lg font-bold tnum">
                   {s.fuelRate.toFixed(1)} <span className="text-xs">{t("lPer100")}</span>
                 </span>
-                <Slider dir={dir} className="w-48" value={[s.fuelRate]} min={3} max={20} step={0.5} onValueChange={([v]) => s.set({ fuelRate: v ?? 7.5 })} />
+                <Slider dir={dir} className="w-48" value={[s.fuelRate]} min={3} max={20} step={0.5} onValueChange={([v]) => s.set({ fuelRate: v ?? 8.5 })} />
               </Field>
               <Field label={t("fuelPrice")}>
                 <input
