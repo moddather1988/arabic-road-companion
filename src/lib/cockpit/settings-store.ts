@@ -1,7 +1,9 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-export type DockId = "radio" | "music" | "apps" | "phone" | "maps";
+export type DockId =
+  | "radio" | "music" | "apps" | "phone" | "maps"
+  | "home" | "settings" | "trips" | "weather" | "camera" | "tires" | "browser";
 export type ThemeMode = "night" | "day" | "auto";
 export type Lang = "ar" | "en";
 export type SceneId = "oasis" | "desert" | "minimal" | "city" | "coast" | "mountains";
@@ -10,6 +12,19 @@ export type SpeedSource = "demo" | "gps";
 export type WidgetId = "trip" | "prayer" | "music" | "weather";
 
 export const DEFAULT_DOCK: DockId[] = ["radio", "music", "apps", "phone", "maps"];
+export const MAX_DOCK = 8;
+
+/** Add an app to the dock (end), ignoring duplicates and the size cap. */
+export function addDockItem(list: DockId[], id: DockId): DockId[] {
+  if (list.includes(id) || list.length >= MAX_DOCK) return list;
+  return [...list, id];
+}
+
+/** Remove an app from the dock; "apps" always stays so every app remains reachable. */
+export function removeDockItem(list: DockId[], id: DockId): DockId[] {
+  if (id === "apps") return list;
+  return list.filter((x) => x !== id);
+}
 
 export interface SettingsState {
   theme: ThemeMode;
@@ -23,9 +38,11 @@ export interface SettingsState {
   speedSource: SpeedSource;
   fuelRate: number; // assumed litres per 100 km
   fuelPrice: number; // currency per litre
-  set: (patch: Partial<Omit<SettingsState, "set" | "toggleWidget" | "moveDock" | "reset">>) => void;
+  set: (patch: Partial<Omit<SettingsState, "set" | "toggleWidget" | "moveDock" | "addDock" | "removeDock" | "reset">>) => void;
   toggleWidget: (id: WidgetId) => void;
   moveDock: (id: DockId, delta: -1 | 1) => void;
+  addDock: (id: DockId) => void;
+  removeDock: (id: DockId) => void;
   reset: () => void;
 }
 
@@ -40,7 +57,7 @@ const defaults = {
   dockOrder: DEFAULT_DOCK,
   speedSource: "demo" as SpeedSource,
   fuelRate: 8.5,
-  fuelPrice: 22.25,
+  fuelPrice: 22.5,
 };
 
 export function moveItem<T>(list: T[], item: T, delta: -1 | 1): T[] {
@@ -61,13 +78,15 @@ export const useSettings = create<SettingsState>()(
       set: (patch) => set(patch),
       toggleWidget: (id) => set((s) => ({ widgets: { ...s.widgets, [id]: !s.widgets[id] } })),
       moveDock: (id, delta) => set((s) => ({ dockOrder: moveItem(s.dockOrder, id, delta) })),
+      addDock: (id) => set((s) => ({ dockOrder: addDockItem(s.dockOrder, id) })),
+      removeDock: (id) => set((s) => ({ dockOrder: removeDockItem(s.dockOrder, id) })),
       reset: () => set({ ...defaults }),
     }),
     {
       name: "gardenia-settings",
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
-      version: 1,
+      version: 2,
       // v1: the owner's real fuel figures replace the old placeholder defaults.
       migrate: (old, from) => {
         const o = (old ?? {}) as Partial<SettingsState>;
@@ -75,6 +94,8 @@ export const useSettings = create<SettingsState>()(
           if (o.fuelRate === 7.5) o.fuelRate = defaults.fuelRate;
           if (o.fuelPrice === 17.75) o.fuelPrice = defaults.fuelPrice;
         }
+        // v2: fuel price updated by the owner to 22.5.
+        if (from < 2 && (o.fuelPrice === 22.25 || o.fuelPrice === 17.75)) o.fuelPrice = defaults.fuelPrice;
         return o as SettingsState;
       },
     },

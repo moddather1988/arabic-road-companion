@@ -28,7 +28,7 @@ import { useLocation } from "@/lib/cockpit/location-store";
 import { useWeather } from "@/hooks/use-weather";
 import { cn } from "@/lib/utils";
 
-function weatherIcon(code: number, isDay: boolean) {
+export function weatherIcon(code: number, isDay: boolean) {
   if (code === 0) return isDay ? Sun : Moon;
   if (code <= 3) return CloudSun;
   if (code <= 48) return CloudFog;
