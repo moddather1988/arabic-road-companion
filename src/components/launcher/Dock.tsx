@@ -9,8 +9,7 @@ import { MAX_DOCK, moveItem, useSettings, type DockId } from "@/lib/cockpit/sett
 import { cn } from "@/lib/utils";
 
 export type AppRoute =
-  | "/" | "/radio" | "/music" | "/apps" | "/phone" | "/maps" | "/settings" | "/trips"
-  | "/weather" | "/camera" | "/tires" | "/browser";
+  "/" | "/radio" | "/music" | "/apps" | "/phone" | "/maps" | "/settings" | "/trips";
 
 /** Every launcher app that can be pinned to the dock. */
 export const DOCK_META: Record<DockId, { icon: typeof Radio; label: TKey; to: AppRoute }> = {
@@ -22,10 +21,10 @@ export const DOCK_META: Record<DockId, { icon: typeof Radio; label: TKey; to: Ap
   home: { icon: Gauge, label: "home", to: "/" },
   settings: { icon: Settings, label: "settings", to: "/settings" },
   trips: { icon: History, label: "tripHistory", to: "/trips" },
-  weather: { icon: CloudSun, label: "weather", to: "/weather" },
-  camera: { icon: Camera, label: "cameras", to: "/camera" },
-  tires: { icon: CircleGauge, label: "tires", to: "/tires" },
-  browser: { icon: Globe, label: "browser", to: "/browser" },
+  weather: { icon: CloudSun, label: "weather", to: "/apps" },
+  camera: { icon: Camera, label: "cameras", to: "/apps" },
+  tires: { icon: CircleGauge, label: "tires", to: "/apps" },
+  browser: { icon: Globe, label: "browser", to: "/apps" },
 };
 export const ALL_APPS = Object.keys(DOCK_META) as DockId[];
 

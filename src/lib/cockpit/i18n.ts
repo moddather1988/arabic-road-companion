@@ -137,6 +137,13 @@ const ar = {
   tires: "ضغط الإطارات",
   browser: "المتصفح",
   weather: "الطقس",
+  removeFromDock: "إزالة من الشريط",
+  addApp: "إضافة تطبيق",
+  done: "تم",
+  editDock: "تعديل الشريط",
+  dockHint: "اسحب الأيقونات يميناً أو يساراً لترتيبها",
+  allPinned: "كل التطبيقات مضافة",
+  dockFull: "الشريط ممتلئ (8 تطبيقات)",
 };
 
 type Dict = typeof ar;
@@ -276,6 +283,13 @@ const en: Dict = {
   tires: "Tire pressure",
   browser: "Browser",
   weather: "Weather",
+  removeFromDock: "Remove from dock",
+  addApp: "Add app",
+  done: "Done",
+  editDock: "Edit dock",
+  dockHint: "Drag icons left or right to reorder",
+  allPinned: "All apps are pinned",
+  dockFull: "Dock is full (8 apps)",
 };
 
 const dicts: Record<Lang, Dict> = { ar, en };
