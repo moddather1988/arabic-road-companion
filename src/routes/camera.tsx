@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Camera, CameraOff, FlipHorizontal2, Play, Square } from "lucide-react";
+import { Camera, CameraOff, FlipHorizontal2, Play, RotateCcw, ShieldAlert, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ScreenShell } from "@/components/launcher/ScreenShell";
 import { Button } from "@/components/ui/button";
@@ -70,6 +70,11 @@ function CameraScreen() {
       } catch { /* The feed remains usable without a device list. */ }
     } catch (err) {
       if (id !== requestId.current) return;
+      // A remembered camera that vanished: fall back to any available camera once.
+      if (deviceId && err instanceof DOMException && (err.name === "NotFoundError" || err.name === "OverconstrainedError")) {
+        setSelected("");
+        return void start("");
+      }
       stop();
       setError(err instanceof DOMException && (err.name === "NotAllowedError" || err.name === "SecurityError") ? "cameraDenied" : "cameraUnavailable");
     }
@@ -95,7 +100,14 @@ function CameraScreen() {
         <video ref={video} autoPlay playsInline muted className={cn("h-full w-full object-contain", mirror && "-scale-x-100", !active && "invisible")} />
         {!active && <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-10 text-center text-muted-foreground">
           <CameraOff className="size-14 text-primary" strokeWidth={1.2} />
-          <p role={error ? "alert" : "status"}>{error ? t(error) : t(loading ? "cameraLoading" : "cameraIdle")}</p>
+          <p role={error ? "alert" : "status"} className={cn(error && "font-bold text-foreground")}>{error ? t(error) : t(loading ? "cameraLoading" : "cameraIdle")}</p>
+          {error && <div className="glass max-w-[520px] rounded-xl p-4 text-start text-sm">
+            <p className="mb-2 flex items-center gap-2 font-bold text-alert"><ShieldAlert className="size-4" />{t("cameraHelpTitle")}</p>
+            <ol className="list-decimal space-y-1 ps-5">
+              {t(`${error}Help` as TKey).split("|").map((step) => <li key={step}>{step}</li>)}
+            </ol>
+            {error !== "cameraUnsupported" && <Button className="mt-3" variant="outline" onClick={() => void start()}><RotateCcw />{t("cameraRetry")}</Button>}
+          </div>}
         </div>}
         {active && guides && <svg viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" fill="none" strokeWidth="5">
           <path d="M390 200 300 330 M610 200 700 330 M350 260H650" className="stroke-success" />

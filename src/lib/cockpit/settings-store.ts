@@ -26,6 +26,21 @@ export function removeDockItem(list: DockId[], id: DockId): DockId[] {
   return list.filter((x) => x !== id);
 }
 
+const DOCK_IDS: DockId[] = [
+  "radio", "music", "apps", "phone", "maps", "home", "settings", "trips", "weather", "camera", "tires", "browser", "prayer",
+];
+
+/** Clean a saved dock order: drop unknown/duplicate ids, keep "apps", respect the cap. */
+export function sanitizeDock(saved: unknown): DockId[] {
+  if (!Array.isArray(saved)) return DEFAULT_DOCK;
+  const out: DockId[] = [];
+  for (const id of saved) {
+    if (DOCK_IDS.includes(id as DockId) && !out.includes(id as DockId)) out.push(id as DockId);
+  }
+  if (!out.includes("apps")) out.unshift("apps");
+  return out.slice(0, MAX_DOCK);
+}
+
 export interface SettingsState {
   theme: ThemeMode;
   lang: Lang;
@@ -87,6 +102,12 @@ export const useSettings = create<SettingsState>()(
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
       version: 2,
+      partialize: ({ set: _s, toggleWidget: _t, moveDock: _m, addDock: _a, removeDock: _r, reset: _x, ...rest }) => rest,
+      // Restore the driver's saved dock order on launch, cleaned of anything invalid.
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<SettingsState>;
+        return { ...current, ...p, dockOrder: sanitizeDock(p.dockOrder ?? current.dockOrder) };
+      },
       // v1: the owner's real fuel figures replace the old placeholder defaults.
       migrate: (old, from) => {
         const o = (old ?? {}) as Partial<SettingsState>;

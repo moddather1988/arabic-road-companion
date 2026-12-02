@@ -95,3 +95,16 @@ describe("music playback rules", () => {
     expect(formatClock(65)).toBe("1:05");
   });
 });
+
+import { sanitizeDock as _sanitizeDock } from "@/lib/cockpit/settings-store";
+describe("saved dock order", () => {
+  it("restores the driver's order as saved", () => {
+    expect(_sanitizeDock(["maps", "apps", "radio"])).toEqual(["maps", "apps", "radio"]);
+  });
+  it("drops unknown and duplicate apps and keeps Apps", () => {
+    expect(_sanitizeDock(["maps", "bogus", "maps", "radio"])).toEqual(["apps", "maps", "radio"]);
+  });
+  it("falls back to the default when nothing valid was saved", () => {
+    expect(_sanitizeDock(null)).toEqual(["radio", "music", "apps", "phone", "maps"]);
+  });
+});
