@@ -1,6 +1,6 @@
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
 import {
-  Camera, Check, CircleGauge, CloudSun, Gauge, Globe, History, LayoutGrid, MapPin, Music2, Phone, Plus, Radio, Settings, X,
+  Camera, Check, CircleGauge, CloudSun, Gauge, Globe, History, LayoutGrid, MapPin, MoonStar, Music2, Phone, Plus, Radio, Settings, X,
 } from "lucide-react";
 import { Fragment, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -9,7 +9,7 @@ import { MAX_DOCK, moveItem, useSettings, type DockId } from "@/lib/cockpit/sett
 import { cn } from "@/lib/utils";
 
 export type AppRoute =
-  "/" | "/radio" | "/music" | "/apps" | "/phone" | "/maps" | "/settings" | "/trips";
+  "/" | "/radio" | "/music" | "/apps" | "/phone" | "/maps" | "/settings" | "/trips" | "/weather" | "/camera";
 
 /** Every launcher app that can be pinned to the dock. */
 export const DOCK_META: Record<DockId, { icon: typeof Radio; label: TKey; to: AppRoute }> = {
@@ -21,8 +21,9 @@ export const DOCK_META: Record<DockId, { icon: typeof Radio; label: TKey; to: Ap
   home: { icon: Gauge, label: "home", to: "/" },
   settings: { icon: Settings, label: "settings", to: "/settings" },
   trips: { icon: History, label: "tripHistory", to: "/trips" },
-  weather: { icon: CloudSun, label: "weather", to: "/apps" },
-  camera: { icon: Camera, label: "cameras", to: "/apps" },
+  prayer: { icon: MoonStar, label: "prayerTimes", to: "/" },
+  weather: { icon: CloudSun, label: "weather", to: "/weather" },
+  camera: { icon: Camera, label: "cameras", to: "/camera" },
   tires: { icon: CircleGauge, label: "tires", to: "/apps" },
   browser: { icon: Globe, label: "browser", to: "/apps" },
 };
@@ -97,7 +98,7 @@ export function Dock() {
       {order.map((id, i) => {
         const m = DOCK_META[id];
         const Icon = m.icon;
-        const active = path === m.to;
+        const active = path === m.to && (m.to !== "/apps" || id === "apps");
         const dragging = drag?.id === id;
         return (
           <Fragment key={id}>

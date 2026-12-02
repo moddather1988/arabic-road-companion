@@ -3,7 +3,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 
 export type DockId =
   | "radio" | "music" | "apps" | "phone" | "maps"
-  | "home" | "settings" | "trips" | "weather" | "camera" | "tires" | "browser";
+  | "home" | "settings" | "trips" | "weather" | "camera" | "tires" | "browser" | "prayer";
 export type ThemeMode = "night" | "day" | "auto";
 export type Lang = "ar" | "en";
 export type SceneId = "oasis" | "desert" | "minimal" | "city" | "coast" | "mountains";

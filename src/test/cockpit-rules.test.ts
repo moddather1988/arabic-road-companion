@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { averageSpeed, fuelEstimate, speedToAngle, stepDemo } from "@/lib/cockpit/drive";
 import { nextPrayer, prayerTimesFor } from "@/lib/cockpit/prayer";
-import { moveItem, resolveTheme } from "@/lib/cockpit/settings-store";
+import { addDockItem, DEFAULT_DOCK, MAX_DOCK, moveItem, resolveTheme, type DockId } from "@/lib/cockpit/settings-store";
 
 const GIZA = { lat: 30.0131, lng: 31.2089 };
 
@@ -47,6 +47,20 @@ describe("prayer times", () => {
 });
 
 describe("settings", () => {
+  it("does not add an app twice", () => {
+    expect(addDockItem(DEFAULT_DOCK, "radio")).toEqual(DEFAULT_DOCK);
+    const once = addDockItem(DEFAULT_DOCK, "camera");
+    expect(once.filter((id) => id === "camera")).toHaveLength(1);
+    expect(addDockItem(once, "camera")).toEqual(once);
+  });
+  it("allows eight dock apps but rejects a ninth", () => {
+    const seven: DockId[] = [...DEFAULT_DOCK, "camera", "weather"];
+    const eight = addDockItem(seven, "home");
+    expect(MAX_DOCK).toBe(8);
+    expect(eight).toHaveLength(8);
+    expect(eight.at(-1)).toBe("home");
+    expect(addDockItem(eight, "settings")).toEqual(eight);
+  });
   it("auto theme is day at noon and night at 22:00", () => {
     expect(resolveTheme("auto", new Date(2026, 10, 18, 12))).toBe("day");
     expect(resolveTheme("auto", new Date(2026, 10, 18, 22))).toBe("night");

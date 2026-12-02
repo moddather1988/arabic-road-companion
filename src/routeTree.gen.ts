@@ -11,12 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppsRouteImport } from './routes/apps'
+import { Route as CameraRouteImport } from './routes/camera'
 import { Route as MapsRouteImport } from './routes/maps'
 import { Route as MusicRouteImport } from './routes/music'
 import { Route as PhoneRouteImport } from './routes/phone'
 import { Route as RadioRouteImport } from './routes/radio'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TripsRouteImport } from './routes/trips'
+import { Route as WeatherRouteImport } from './routes/weather'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -26,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const AppsRoute = AppsRouteImport.update({
   id: '/apps',
   path: '/apps',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CameraRoute = CameraRouteImport.update({
+  id: '/camera',
+  path: '/camera',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapsRoute = MapsRouteImport.update({
@@ -58,80 +65,99 @@ const TripsRoute = TripsRouteImport.update({
   path: '/trips',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WeatherRoute = WeatherRouteImport.update({
+  id: '/weather',
+  path: '/weather',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/apps': typeof AppsRoute
+  '/camera': typeof CameraRoute
   '/maps': typeof MapsRoute
   '/music': typeof MusicRoute
   '/phone': typeof PhoneRoute
   '/radio': typeof RadioRoute
   '/settings': typeof SettingsRoute
   '/trips': typeof TripsRoute
+  '/weather': typeof WeatherRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/apps': typeof AppsRoute
+  '/camera': typeof CameraRoute
   '/maps': typeof MapsRoute
   '/music': typeof MusicRoute
   '/phone': typeof PhoneRoute
   '/radio': typeof RadioRoute
   '/settings': typeof SettingsRoute
   '/trips': typeof TripsRoute
+  '/weather': typeof WeatherRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/apps': typeof AppsRoute
+  '/camera': typeof CameraRoute
   '/maps': typeof MapsRoute
   '/music': typeof MusicRoute
   '/phone': typeof PhoneRoute
   '/radio': typeof RadioRoute
   '/settings': typeof SettingsRoute
   '/trips': typeof TripsRoute
+  '/weather': typeof WeatherRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/apps'
+    | '/camera'
     | '/maps'
     | '/music'
     | '/phone'
     | '/radio'
     | '/settings'
     | '/trips'
+    | '/weather'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/apps'
+    | '/camera'
     | '/maps'
     | '/music'
     | '/phone'
     | '/radio'
     | '/settings'
     | '/trips'
+    | '/weather'
   id:
     | '__root__'
     | '/'
     | '/apps'
+    | '/camera'
     | '/maps'
     | '/music'
     | '/phone'
     | '/radio'
     | '/settings'
     | '/trips'
+    | '/weather'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppsRoute: typeof AppsRoute
+  CameraRoute: typeof CameraRoute
   MapsRoute: typeof MapsRoute
   MusicRoute: typeof MusicRoute
   PhoneRoute: typeof PhoneRoute
   RadioRoute: typeof RadioRoute
   SettingsRoute: typeof SettingsRoute
   TripsRoute: typeof TripsRoute
+  WeatherRoute: typeof WeatherRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -148,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/apps'
       fullPath: '/apps'
       preLoaderRoute: typeof AppsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/camera': {
+      id: '/camera'
+      path: '/camera'
+      fullPath: '/camera'
+      preLoaderRoute: typeof CameraRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/maps': {
@@ -192,18 +225,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TripsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/weather': {
+      id: '/weather'
+      path: '/weather'
+      fullPath: '/weather'
+      preLoaderRoute: typeof WeatherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppsRoute: AppsRoute,
+  CameraRoute: CameraRoute,
   MapsRoute: MapsRoute,
   MusicRoute: MusicRoute,
   PhoneRoute: PhoneRoute,
   RadioRoute: RadioRoute,
   SettingsRoute: SettingsRoute,
   TripsRoute: TripsRoute,
+  WeatherRoute: WeatherRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

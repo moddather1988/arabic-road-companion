@@ -36,3 +36,5 @@ use the editor.
 - All UI strings go through `useT()` in `src/lib/cockpit/i18n.ts` (Arabic default, English secondary).
 - Installable app: hand-written `public/manifest.webmanifest` + `vite-plugin-pwa` (generateSW, output into `dist/client`, NetworkFirst for pages, no navigateFallback); the service worker registers only via `src/lib/pwa/register-sw.ts`, guarded by `sw-guard.ts` (never dev/preview/iframe, `?sw=off` kill switch) so previews never serve stale code.
 - Audio: one shared HTMLAudioElement inside `music-store.ts` drives both device songs (session object URLs) and live radio (`radio-stations.ts`), with Media Session handlers so steering-wheel/system media keys work.
+- Rear-camera video uses browser-exposed cameras only, starts on explicit user action, and stops all tracks on exit; never imply access to the vehicle reverse-camera system.
+- Weather screens share the dashboard weather query and location store so readings and fallback location remain consistent.

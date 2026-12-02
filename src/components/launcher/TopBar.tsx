@@ -44,7 +44,7 @@ function WeatherChip() {
   const { t } = useT();
   const Icon = data ? weatherIcon(data.code, data.isDay) : Cloud;
   return (
-    <div
+    <Link to="/weather" aria-label={t("weather")}
       className="glass absolute left-1/2 top-0 flex h-[46px] -translate-x-1/2 items-center gap-3 rounded-2xl px-5 text-primary"
       title={isError ? t("weatherNA") : undefined}
     >
@@ -52,7 +52,7 @@ function WeatherChip() {
       <span dir="ltr" className="font-display text-2xl font-bold text-foreground tnum">
         {data ? `${Math.round(data.temp)}°` : "--°"}
       </span>
-    </div>
+    </Link>
   );
 }
 
